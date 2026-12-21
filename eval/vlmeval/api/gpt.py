@@ -178,7 +178,9 @@ class OpenAIWrapper(BaseAPI):
 class GPT4V(OpenAIWrapper):
 
     def generate(self, image_path, prompt, dataset=None):
-        assert self.model == 'gpt-4-vision-preview'
+        # harbor-parity: allow other vision models. infer_data_api calls
+        # generate(image_path=..., prompt=..., dataset=...), which only this
+        # signature accepts (OpenAIWrapper.generate takes a single `inputs`).
         return super(GPT4V, self).generate([image_path, prompt])
     
     def multi_generate(self, image_paths, prompt, dataset=None):
