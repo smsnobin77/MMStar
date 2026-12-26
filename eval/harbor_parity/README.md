@@ -20,9 +20,11 @@ Everything else (prompt building, image dumping and encoding, request, retry) is
 
 ## Run
 
+Use Python 3.11: `torch==2.1.2` has no wheel for Python 3.12. Use `tiktoken>=0.7.0`, the first release that knows `gpt-4o-mini-2024-07-18`; with an older one, the token count raises inside the retry loop and every answer becomes the fail message. Report `api_failures` from `score.py` with each run (it should be 0).
+
 ```bash
 git clone -b harbor-parity https://github.com/smsnobin77/MMStar.git && cd MMStar/eval
-pip install "torch==2.1.2" "transformers==4.39.2" "numpy<2" "pandas<2.2" requests tqdm tiktoken rich portalocker \
+pip install "torch==2.1.2" "transformers==4.39.2" "numpy<2" "pandas<2.2" requests tqdm "tiktoken>=0.7.0" rich portalocker \
   timeout-decorator pillow openpyxl xlsxwriter huggingface_hub sty tabulate matplotlib seaborn
 huggingface-cli download Lin-Chen/MMStar MMStar.tsv --repo-type dataset \
   --revision bc98d668301da7b14f648724866e57302778ab27 --local-dir /tmp/mmstar
